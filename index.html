@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年祝福</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            overflow: hidden;
+            height: 100vh;
+            transition: background-color 1s;
+        }
+        
+        /* 初始页面 - 淡蓝色背景 */
+        #page1 {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0f7ff 0%, #b3e5fc 100%);
+            overflow: hidden;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            color: #1a237e;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #0d47a1;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .start-btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.6);
+        }
+        
+        .start-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 星空烟花页面 */
+        #page2 {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #0a0e27;
+            overflow: hidden;
+        }
+        
+        .enjoy-text {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            z-index: 5;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .continue-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.6);
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px;
+            z-index: 1;
+        }
+        
+        .lantern {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* 姓名输入页面 */
+        #page3 {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a237e 100%);
+            overflow: hidden;
+        }
+        
+        .name-form {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .form-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .name-input {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+        }
+        
+        .submit-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.6);
+        }
+        
+        /* 祝福显示页面 */
+        #page4 {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            overflow: hidden;
+        }
+        
+        .blessing-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 700px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .greeting {
+            font-size: 2.2rem;
+            color: #d32f2f;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+        
+        .blessing {
+            font-size: 1.8rem;
+            color: #1a237e;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            color: #388e3c;
+            font-style: italic;
+        }
+        
+        .restart-btn {
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        /* 装饰元素 */
+        .decoration {
+            position: absolute;
+            z-index: 1;
+        }
+        
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* 音效控制 */
+        .sound-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .sound-control:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .sound-control i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        /* 音频提示 */
+        .audio-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            z-index: 100;
+            display: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .start-btn {
+                font-size: 1.5rem;
+                padding: 1rem 2.5rem;
+            }
+            
+            .enjoy-text {
+                font-size: 2rem;
+            }
+            
+            .form-title {
+                font-size: 2rem;
+            }
+            
+            .greeting {
+                font-size: 1.8rem;
+            }
+            
+            .blessing {
+                font-size: 1.5rem;
+            }
+            
+            .sound-control {
+                width: 40px;
+                height: 40px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .audio-hint {
+                font-size: 0.8rem;
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面1: 初始页面 -->
+    <div id="page1">
+        <h1 class="title">🎉 新年快乐 🎉</h1>
+        <p class="subtitle">点击按钮开启新年祝福</p>
+        <button class="start-btn" id="startButton">
+            <i class="fas fa-gift"></i> 点击开启祝福
+        </button>
+        
+        <!-- 装饰元素 -->
+        <div class="decoration" style="top: 10%; left: 5%; font-size: 3rem; color: #ffcc80;">✨</div>
+        <div class="decoration" style="top: 15%; right: 10%; font-size: 4rem; color: #80deea;">❄️</div>
+        <div class="decoration" style="bottom: 20%; left: 15%; font-size: 3.5rem; color: #c5e1a5;">🎁</div>
+        <div class="decoration" style="bottom: 15%; right: 5%; font-size: 4rem; color: #ffab91;">🏮</div>
+    </div>
+    
+    <!-- 页面2: 星空烟花页面 -->
+    <div id="page2">
+        <h2 class="enjoy-text">欣赏美丽的星空烟花</h2>
+        <button class="continue-btn" id="continueButton">
+            <i class="fas fa-arrow-right"></i> 继续
+        </button>
+        
+        <!-- 烟花音效控制 -->
+        <div class="sound-control" id="soundControl">
+            <i class="fas fa-volume-up" id="soundIcon"></i>
+        </div>
+        
+        <!-- 音频提示 -->
+        <div class="audio-hint" id="audioHint">点击右上角图标控制音效</div>
+        
+        <div id="stars"></div>
+        <div id="fireworks"></div>
+        <div id="lanterns"></div>
+    </div>
+    
+    <!-- 页面3: 姓名输入页面 -->
+    <div id="page3">
+        <div class="name-form">
+            <h2 class="form-title">请输入您的姓名</h2>
+            <input type="text" class="name-input" id="nameInput" placeholder="输入姓名" autocomplete="off">
+            <button class="submit-btn" id="submitName">
+                <i class="fas fa-paper-plane"></i> 生成祝福
+            </button>
+        </div>
+        
+        <div id="stars2"></div>
+        <div id="fireworks2"></div>
+        <div id="lanterns2"></div>
+    </div>
+    
+    <!-- 页面4: 祝福显示页面 -->
+    <div id="page4">
+        <div class="blessing-container">
+            <h2 class="greeting" id="greetingText">亲爱的<span id="userName">XXX</span>：</h2>
+            <p class="blessing" id="blessingText">新年快乐，万事如意！</p>
+            <p class="signature" id="signatureText">—— 来自家人的祝福</p>
+            
+            <button class="restart-btn" id="restartButton">
+                <i class="fas fa-redo"></i> 重新开始
+            </button>
+        </div>
+        
+        <!-- 装饰元素 -->
+        <div id="snowflakes"></div>
+        <div class="decoration" style="top: 10%; left: 5%; font-size: 3rem; color: #ff6b6b;">🎉</div>
+        <div class="decoration" style="top: 15%; right: 10%; font-size: 4rem; color: #4CAF50;">✨</div>
+        <div class="decoration" style="bottom: 20%; left: 15%; font-size: 3.5rem; color: #2196F3;">🏮</div>
+        <div class="decoration" style="bottom: 15%; right: 5%; font-size: 4rem; color: #FFC107;">🎁</div>
+    </div>
+
+    <!-- 音频元素 - 使用base64编码的简单音效，避免跨域问题 -->
+    <audio id="fireworkSound" loop preload="auto">
+        <!-- 备用方案：使用base64编码的简短音效 -->
+    </audio>
+    
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- 备用方案：使用base64编码的简短背景音乐 -->
+    </audio>
+
+    <script>
+        // DOM元素
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const page3 = document.getElementById('page3');
+        const page4 = document.getElementById('page4');
+        const startButton = document.getElementById('startButton');
+        const continueButton = document.getElementById('continueButton');
+        const nameInput = document.getElementById('nameInput');
+        const submitNameButton = document.getElementById('submitName');
+        const restartButton = document.getElementById('restartButton');
+        const userNameElement = document.getElementById('userName');
+        const greetingText = document.getElementById('greetingText');
+        const blessingText = document.getElementById('blessingText');
+        const signatureText = document.getElementById('signatureText');
+        const soundControl = document.getElementById('soundControl');
+        const soundIcon = document.getElementById('soundIcon');
+        const audioHint = document.getElementById('audioHint');
+        
+        // 音频元素
+        const fireworkSound = document.getElementById('fireworkSound');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        
+        // 音效状态
+        let isSoundOn = true;
+        let audioInitialized = false;
+        
+        // 家庭成员祝福映射
+        const familyBlessings = {
+            '陈少留': {
+                greeting: '亲爱的爷爷陈少留：',
+                blessing: '愿您在新的一年里身体健康，福如东海，寿比南山！愿您的每一天都充满欢乐和满足，享受天伦之乐。',
+                signature: '—— 爱您的家人'
+            },
+            '王占銮': {
+                greeting: '亲爱的奶奶王占銮：',
+                blessing: '祝您新年快乐，身体健康，笑口常开！愿您的生活如春天的花朵般绚烂，幸福安康，福气满满。',
+                signature: '—— 爱您的家人'
+            },
+            '陈琼': {
+                greeting: '亲爱的妈妈陈琼：',
+                blessing: '感谢您一年来的辛勤付出，愿您在新的一年里身体健康，万事如意，青春永驻，幸福美满！',
+                signature: '—— 爱您的孩子'
+            },
+            '赵国建': {
+                greeting: '亲爱的爸爸赵国建：',
+                blessing: '祝您新年快乐，事业顺利，身体健康！愿您在新的一年里心想事成，步步高升，家庭幸福！',
+                signature: '—— 爱您的孩子'
+            },
+            '陈钊': {
+                greeting: '亲爱的舅舅陈钊：',
+                blessing: '祝您新年快乐，工作顺利，财源广进！愿您在新的一年里事业腾飞，家庭和睦，万事如意！',
+                signature: '—— 外甥/外甥女'
+            }
+        };
+        
+        // 默认祝福（当输入其他名字时）
+        const defaultBlessing = {
+            greeting: '亲爱的朋友：',
+            blessing: '祝您新年快乐，身体健康，万事如意！愿您在新的一年里事业顺利，家庭幸福，心想事成！',
+            signature: '—— 来自家人的祝福'
+        };
+        
+        // 创建星星
+        function createStars(containerId, count) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机位置和大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // 随机闪烁延迟
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // 创建烟花
+        function createFireworks(containerId, count) {
+            const container = document.getElementById(containerId);
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#fab1a0'];
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.classList.add('firework');
+                    
+                    // 随机颜色
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.backgroundColor = color;
+                    firework.style.boxShadow = `0 0 10px 2px ${color}`;
+                    
+                    // 随机位置
+                    firework.style.left = `${Math.random() * 100}%`;
+                    firework.style.top = `${Math.random() * 100}%`;
+                    
+                    container.appendChild(firework);
+                    
+                    // 爆炸效果
+                    explodeFirework(firework, color);
+                    
+                    // 播放烟花音效
+                    playFireworkSound();
+                    
+                    // 移除烟花
+                    setTimeout(() => {
+                        if (firework.parentNode === container) {
+                            container.removeChild(firework);
+                        }
+                    }, 1000);
+                }, i * 300); // 延迟创建烟花
+            }
+        }
+        
+        // 烟花爆炸效果
+        function explodeFirework(firework, color) {
+            const particles = 12;
+            for (let i = 0; i < particles; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.classList.add('firework');
+                    particle.style.backgroundColor = color;
+                    particle.style.boxShadow = `0 0 6px 1px ${color}`;
+                    
+                    // 设置初始位置
+                    const rect = firework.getBoundingClientRect();
+                    particle.style.left = `${rect.left + rect.width / 2}px`;
+                    particle.style.top = `${rect.top + rect.height / 2}px`;
+                    particle.style.position = 'fixed';
+                    
+                    document.getElementById('fireworks').appendChild(particle);
+                    
+                    // 随机方向移动
+                    const angle = (i / particles) * 2 * Math.PI;
+                    const distance = 50 + Math.random() * 100;
+                    const targetX = Math.cos(angle) * distance;
+                    const targetY = Math.sin(angle) * distance;
+                    
+                    // 动画
+                    particle.animate([
+                        { transform: 'translate(0, 0)', opacity: 1 },
+                        { transform: `translate(${targetX}px, ${targetY}px)`, opacity: 0 }
+                    ], {
+                        duration: 800,
+                        easing: 'cubic-bezier(0.1, 0.8, 0.9, 0.1)'
+                    });
+                    
+                    // 移除粒子
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 800);
+                }, i * 30);
+            }
+        }
+        
+        // 创建灯笼
+        function createLanterns(containerId, count) {
+            const container = document.getElementById(containerId);
+            const lanterns = ['🏮', '🎐', '🎎', '🎀', '🎉'];
+            
+            for (let i = 0; i < count; i++) {
+                const lantern = document.createElement('div');
+                lantern.classList.add('lantern');
+                lantern.textContent = lanterns[Math.floor(Math.random() * lanterns.length)];
+                
+                // 随机位置
+                lantern.style.left = `${Math.random() * 100}%`;
+                lantern.style.top = `${Math.random() * 100}%`;
+                
+                // 随机动画延迟
+                lantern.style.animationDelay = `${Math.random() * 6}s`;
+                
+                container.appendChild(lantern);
+            }
+        }
+        
+        // 创建雪花
+        function createSnowflakes(count) {
+            const container = document.getElementById('snowflakes');
+            for (let i = 0; i < count; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄';
+                
+                // 随机位置和大小
+                const size = Math.random() * 20 + 10;
+                snowflake.style.fontSize = `${size}px`;
+                snowflake.style.left = `${Math.random() * 100}%`;
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                // 随机动画时长
+                const duration = Math.random() * 10 + 5;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(snowflake);
+            }
+        }
+        
+        // 初始化音频 - 创建简单的音效
+        function initializeAudio() {
+            if (audioInitialized) return;
+            
+            // 创建烟花音效（简单的爆裂声）
+            try {
+                // 方法1：使用AudioContext创建音效（最可靠）
+                if (window.AudioContext || window.webkitAudioContext) {
+                    createFireworkAudioEffect();
+                }
+                
+                // 方法2：使用外部音频链接（备用）
+                setupExternalAudio();
+                
+                audioInitialized = true;
+                console.log("音频初始化完成");
+            } catch (error) {
+                console.log("音频初始化失败:", error);
+            }
+        }
+        
+        // 使用AudioContext创建音效
+        function createFireworkAudioEffect() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioContext = new AudioContext();
+                
+                // 创建烟花音效
+                fireworkSound.audioContext = audioContext;
+                
+                console.log("AudioContext音效已创建");
+            } catch (error) {
+                console.log("AudioContext创建失败:", error);
+            }
+        }
+        
+        // 设置外部音频（备用方案）
+        function setupExternalAudio() {
+            // 使用可靠的音频源
+            const fireworkAudioSrc = "https://assets.mixkit.co/sfx/preview/mixkit-fireworks-show-audio-3000.mp3";
+            const backgroundAudioSrc = "https://assets.mixkit.co/music/preview/mixkit-happy-new-year-sound-2987.mp3";
+            
+            // 设置音频源
+            fireworkSound.innerHTML = `<source src="${fireworkAudioSrc}" type="audio/mpeg">`;
+            backgroundMusic.innerHTML = `<source src="${backgroundAudioSrc}" type="audio/mpeg">`;
+            
+            // 预加载
+            fireworkSound.load();
+            backgroundMusic.load();
+            
+            console.log("外部音频已设置");
+        }
+        
+        // 播放烟花音效
+        function playFireworkSound() {
+            if (!isSoundOn) return;
+            
+            try {
+                // 尝试播放音频
+                if (fireworkSound.readyState >= 2) { // HAVE_CURRENT_DATA or more
+                    fireworkSound.currentTime = 0;
+                    const playPromise = fireworkSound.play();
+                    
+                    if (playPromise !== undefined) {
+                        playPromise.catch(error => {
+                            console.log("烟花音效播放失败:", error);
+                            // 如果播放失败，尝试使用AudioContext
+                            playFallbackSound();
+                        });
+                    }
+                } else {
+                    // 音频未加载完成，使用备用方案
+                    playFallbackSound();
+                }
+            } catch (error) {
+                console.log("烟花音效播放异常:", error);
+                playFallbackSound();
+            }
+        }
+        
+        // 备用音效方案
+        function playFallbackSound() {
+            if (!isSoundOn) return;
+            
+            try {
+                // 创建一个新的音频元素（避免浏览器限制）
+                const sound = new Audio();
+                sound.src = "https://assets.mixkit.co/sfx/preview/mixkit-fireworks-show-audio-3000.mp3";
+                sound.volume = 0.3;
+                
+                // 尝试播放
+                const playPromise = sound.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => {
+                        console.log("备用音效播放失败");
+                    });
+                }
+            } catch (error) {
+                console.log("备用音效异常:", error);
+            }
+        }
+        
+        // 播放背景音乐
+        function playBackgroundMusic() {
+            if (!isSoundOn) return;
+            
+            try {
+                if (backgroundMusic.readyState >= 2) {
+                    backgroundMusic.volume = 0.5;
+                    const playPromise = backgroundMusic.play();
+                    
+                    if (playPromise !== undefined) {
+                        playPromise.catch(error => {
+                            console.log("背景音乐播放失败:", error);
+                        });
+                    }
+                }
+            } catch (error) {
+                console.log("背景音乐播放异常:", error);
+            }
+        }
+        
+        // 切换音效状态
+        function toggleSound() {
+            isSoundOn = !isSoundOn;
+            
+            if (isSoundOn) {
+                soundIcon.className = 'fas fa-volume-up';
+                // 尝试重新播放
+                if (page2.style.display === 'flex') {
+                    playFireworkSound();
+                } else if (page3.style.display === 'flex') {
+                    playBackgroundMusic();
+                }
+                audioHint.textContent = "音效已开启";
+            } else {
+                soundIcon.className = 'fas fa-volume-mute';
+                fireworkSound.pause();
+                backgroundMusic.pause();
+                audioHint.textContent = "音效已关闭";
+            }
+            
+            // 显示提示
+            audioHint.style.display = 'block';
+            setTimeout(() => {
+                audioHint.style.display = 'none';
+            }, 2000);
+        }
+        
+        // 开始按钮点击事件
+        startButton.addEventListener('click', function() {
+            // 初始化音频
+            initializeAudio();
+            
+            // 切换到页面2
+            page1.style.display = 'none';
+            page2.style.display = 'flex';
+            
+            // 创建星空、烟花、灯笼
+            createStars('stars', 150);
+            createLanterns('lanterns', 15);
+            
+            // 播放烟花音效
+            setTimeout(() => {
+                playFireworkSound();
+            }, 500);
+            
+            // 显示音频提示
+            setTimeout(() => {
+                audioHint.style.display = 'block';
+                setTimeout(() => {
+                    audioHint.style.display = 'none';
+                }, 3000);
+            }, 1000);
+            
+            // 每1.5秒创建一次烟花
+            setInterval(() => {
+                createFireworks('fireworks', 2);
+            }, 1500);
+            
+            // 初始创建一些烟花
+            createFireworks('fireworks', 5);
+        });
+        
+        // 继续按钮点击事件
+        continueButton.addEventListener('click', function() {
+            // 切换到页面3
+            page2.style.display = 'none';
+            page3.style.display = 'flex';
+            
+            // 停止烟花音效
+            fireworkSound.pause();
+            fireworkSound.currentTime = 0;
+            
+            // 播放背景音乐
+            playBackgroundMusic();
+            
+            // 为页面3创建星空、烟花、灯笼
+            createStars('stars2', 100);
+            createLanterns('lanterns2', 10);
+            
+            // 每2秒创建一次烟花
+            setInterval(() => {
+                createFireworks('fireworks2', 3);
+            }, 2000);
+            
+            // 初始创建一些烟花
+            createFireworks('fireworks2', 5);
+        });
+        
+        // 提交姓名
+        submitNameButton.addEventListener('click', function() {
+            const userName = nameInput.value.trim();
+            
+            if (userName) {
+                // 切换到页面4
+                page3.style.display = 'none';
+                page4.style.display = 'flex';
+                
+                // 停止背景音乐
+                backgroundMusic.pause();
+                backgroundMusic.currentTime = 0;
+                
+                // 创建雪花
+                createSnowflakes(30);
+                
+                // 设置祝福内容
+                let blessing = familyBlessings[userName] || defaultBlessing;
+                
+                userNameElement.textContent = userName;
+                greetingText.textContent = blessing.greeting;
+                blessingText.textContent = blessing.blessing;
+                signatureText.textContent = blessing.signature;
+                
+                // 自动滚动到祝福文本
+                blessingText.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                alert('请输入您的姓名！');
+                nameInput.focus();
+            }
+        });
+        
+        // 允许按回车键提交
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitNameButton.click();
+            }
+        });
+        
+        // 重新开始
+        restartButton.addEventListener('click', function() {
+            // 重置所有页面
+            page4.style.display = 'none';
+            page1.style.display = 'flex';
+            
+            // 清空输入
+            nameInput.value = '';
+            
+            // 清除所有动态创建的元素
+            document.getElementById('stars').innerHTML = '';
+            document.getElementById('fireworks').innerHTML = '';
+            document.getElementById('lanterns').innerHTML = '';
+            document.getElementById('stars2').innerHTML = '';
+            document.getElementById('fireworks2').innerHTML = '';
+            document.getElementById('lanterns2').innerHTML = '';
+            document.getElementById('snowflakes').innerHTML = '';
+            
+            // 停止所有音频
+            fireworkSound.pause();
+            fireworkSound.currentTime = 0;
+            backgroundMusic.pause();
+            backgroundMusic.currentTime = 0;
+        });
+        
+        // 音效控制
+        soundControl.addEventListener('click', toggleSound);
+        
+        // 初始创建一些装饰元素
+        window.addEventListener('load', function() {
+            // 预初始化音频
+            initializeAudio();
+            
+            // 修复：移除输入框中的"例如"提示语，现在只有"输入姓名"
+            nameInput.placeholder = "输入姓名";
+            
+            // 添加用户交互后自动播放音频的修复
+            document.addEventListener('click', function initAudioOnInteraction() {
+                // 初始化音频
+                initializeAudio();
+                
+                // 尝试静音播放然后暂停，以解锁音频
+                if (fireworkSound.paused) {
+                    fireworkSound.volume = 0;
+                    fireworkSound.play().then(() => {
+                        fireworkSound.pause();
+                        fireworkSound.volume = 1;
+                        console.log("音频已解锁");
+                    }).catch(e => {
+                        console.log("音频解锁失败");
+                    });
+                }
+                
+                // 移除事件监听器，只需执行一次
+                document.removeEventListener('click', initAudioOnInteraction);
+            });
+        });
+        
+        // 页面可见性变化时处理音频
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // 页面隐藏时暂停音频
+                if (!fireworkSound.paused) fireworkSound.pause();
+                if (!backgroundMusic.paused) backgroundMusic.pause();
+            } else if (isSoundOn) {
+                // 页面显示时恢复音频
+                if (page2.style.display === 'flex') {
+                    playFireworkSound();
+                } else if (page3.style.display === 'flex') {
+                    playBackgroundMusic();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
